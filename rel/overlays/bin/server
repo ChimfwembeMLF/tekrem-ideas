@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+cd -P -- "$(dirname -- "$0")"
+
+./tekrem_ideas eval "TekremIdeas.Release.migrate"
+PHX_SERVER=true exec ./tekrem_ideas start

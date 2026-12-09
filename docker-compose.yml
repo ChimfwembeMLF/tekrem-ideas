@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tekrem}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tekrem_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-tekrem_ideas}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tekrem} -d ${POSTGRES_DB:-tekrem_ideas}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ecto://${POSTGRES_USER:-tekrem}:${POSTGRES_PASSWORD:-tekrem_change_me}@db/${POSTGRES_DB:-tekrem_ideas}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-please_set_a_real_secret_key_base_via_env}
+      PHX_HOST: ${PHX_HOST:-localhost}
+      PORT: ${PORT:-4000}
+      POOL_SIZE: ${POOL_SIZE:-10}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-}
+    # Dokploy / Traefik: do not publish host ports; attach a domain in the Dokploy UI.
+    # For local smoke tests you can uncomment:
+    # ports:
+    #   - "4000:4000"
+    expose:
+      - "4000"
+
+volumes:
+  postgres_data:

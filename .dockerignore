@@ -1,0 +1,41 @@
+# Git / VCS
+.git
+.gitignore
+.gitattributes
+
+# Docs & IDE
+README.md
+.vscode
+.idea
+.cursor
+*.md
+
+# Elixir build artifacts
+_build
+deps
+doc
+.elixir_ls
+erl_crash.dump
+*.ez
+*.beam
+
+# Assets
+assets/node_modules
+priv/static/assets
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Test
+test
+cover
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deploy platform configs not needed in image
+fly.toml
+.dockerignore

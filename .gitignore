@@ -1,0 +1,29 @@
+# Elixir / Mix
+/_build/
+/cover/
+/deps/
+/doc/
+/.fetch
+erl_crash.dump
+*.ez
+*.beam
+/config/prod.secret.exs
+/config/*.secret.exs
+
+# Phoenix
+/priv/static/assets/
+
+# Node / assets
+/assets/node_modules/
+
+# DB
+*.db
+*.sqlite3
+
+# Env
+.env
+.envrc
+
+# OS
+.DS_Store
+Thumbs.db
