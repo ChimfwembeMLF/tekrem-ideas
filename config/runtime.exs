@@ -16,7 +16,14 @@ if config_env() == :prod do
     System.get_env("SECRET_KEY_BASE") ||
       raise "environment variable SECRET_KEY_BASE is missing. Run: mix phx.gen.secret"
 
-  host = System.get_env("PHX_HOST") || "example.com"
+  # Accept PHX_HOST with or without a scheme / trailing slash so that
+  # check_origin and generated URLs stay correct regardless of formatting.
+  host =
+    (System.get_env("PHX_HOST") || "example.com")
+    |> String.replace_prefix("https://", "")
+    |> String.replace_prefix("http://", "")
+    |> String.trim_trailing("/")
+
   port = String.to_integer(System.get_env("PORT") || "4000")
 
   config :tekrem_ideas, TekremIdeasWeb.Endpoint,
